@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Boran'ın odası</title>
+<meta name="claude:search" content="A cinematic 3D portfolio site in Turkish for a software developer. Scrolling flies the camera from Earth at night down to a glowing city street and through a window into a 3D room, where a photo frame, blackboard, football, notebook, TV, bookshelf and red phone open each section. Dark blue and lamp-orange look, with a pull cord for day and night. Objects react to touch, and skills pull their book off the shelf. Also: interactive room portfolio, scroll-driven WebGL site.">
+<meta name="description" content="Nahit Boran Durlanık: oyun, uygulama ve web sitesi tasarlayan yazılım öğrencisinin 3D portföyü.">
+<meta property="og:title" content="Nahit Boran Durlanık"><meta property="og:description" content="Uzaydan odama uzanan 3D portföyüm."><meta name="theme-color" content="#05071a">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.js"}}</script>
+</head>
+<body>
+<canvas id="sahne" aria-hidden="true"></canvas>
+<div id="perde" aria-hidden="true"></div>
+<div id="golge" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#isim">Boran</a>
+  <nav id="ust" aria-label="Bölümler"></nav>
+  <div class="sag">
+    <button id="ses" type="button" aria-pressed="false">Ses kapalı</button>
+    <button id="ip" type="button" aria-pressed="false" aria-label="Lamba ipini çek: gece ya da gündüz"><i></i><b></b></button>
+  </div>
+</header>
+
+<main id="bolumler">
+  <section data-id="isim" class="orta">
+    <h1 class="gizli">Boran</h1>
+    <p>Merhaba, ben Nahit Boran Durlanık. Oyun, uygulama ve web sitesi tasarlıyorum.</p>
+  </section>
+
+  <section data-id="yolum" data-menu="Yolum" class="tam">
+    <h2>Yolum</h2>
+    <svg aria-hidden="true"><polyline pathLength="1"/><circle r="5"/></svg>
+    <ol>
+      <li><b>Büyük Kolej</b> Lise</li>
+      <li><b>TED Üniversitesi</b> Matematik, ilk üniversite tercihim</li>
+      <li><b>OSTİM Teknik</b> 5. yılımda Bilgisayar Programcılığı'na geçtim</li>
+      <li><b>Yapay zekâ</b> Yönelmek istediğim alan</li>
+    </ol>
+  </section>
+
+  <section data-id="koda" class="orta">
+    <h2>Matematikten koda</h2>
+  </section>
+
+  <section data-id="ankara">
+    <h2>Ankara'dan</h2>
+    <p>Kaydırmaya devam et, şehre iniyoruz.</p>
+  </section>
+
+  <section data-id="sehir">
+    <h2>Işığı yanan oda</h2>
+    <p>Pencereden giriyoruz.</p>
+  </section>
+
+  <section data-id="oda" data-menu="Oda">
+    <h2>Hoş geldin.</h2>
+    <p>Merhabalar, ben Nahit Boran. Bir eşyaya dokun, sana kendimi anlatayım.</p>
+  </section>
+
+  <section data-id="hakkimda" data-menu="Hakkımda">
+    <h2>Hakkımda</h2>
+    <p>Ben Nahit Boran Durlanık. Matematikle başladım, koda geçtim, şimdi yapay zekâya doğru gidiyorum. Hikâyem bu odada, gel birlikte gezelim.</p>
+    <ul class="cip" aria-label="İlgi alanlarım"><li>Oyun tasarlamak</li><li>Uygulama tasarlamak</li><li>Kod yazmak</li><li>Bilgisayar donanımı</li><li>Web sitesi tasarlamak</li></ul>
+    <nav class="gezi" aria-label="Hakkımda gezisi"><a href="#hakkimda">Kimim</a><a href="#matematik">Matematik</a><a href="#rota">Yeni rota</a><a href="#hedef">Hedefim</a></nav>
+  </section>
+
+  <section data-id="matematik" data-grup="hakkimda">
+    <h2>Matematik yılları</h2>
+    <p>Büyük Kolej'den sonra ilk tercihim TED Üniversitesi Matematik bölümüydü.</p>
+    <p class="ek">Bugün de teoremleri bırakmadım, onları C ile yazdığım analiz kodlarında kullanıyorum.</p>
+    <nav class="gezi" aria-label="Hakkımda gezisi"><a href="#hakkimda">Kimim</a><a href="#matematik">Matematik</a><a href="#rota">Yeni rota</a><a href="#hedef">Hedefim</a></nav>
+  </section>
+
+  <section data-id="rota" data-grup="hakkimda">
+    <h2>Yeni rota</h2>
+    <p>5. yılımda hem bölümümü hem okulumu değiştirdim. Şimdi OSTİM Teknik Üniversitesi'nde Bilgisayar Programcılığı okuyorum.</p>
+    <p class="ek">Bilgisayarın yalnızca kodu değil, içi de ilgimi çekiyor.</p>
+    <nav class="gezi" aria-label="Hakkımda gezisi"><a href="#hakkimda">Kimim</a><a href="#matematik">Matematik</a><a href="#rota">Yeni rota</a><a href="#hedef">Hedefim</a></nav>
+  </section>
+
+  <section data-id="hedef" data-grup="hakkimda">
+    <h2>Hedefim yapay zekâ</h2>
+    <p>En çok yönelmek istediğim alan bu. Matematik, kod ve donanım merakım burada birleşiyor.</p>
+    <div class="dugmeler"><a href="#pitchlab">Projelerime geç</a></div>
+    <nav class="gezi" aria-label="Hakkımda gezisi"><a href="#hakkimda">Kimim</a><a href="#matematik">Matematik</a><a href="#rota">Yeni rota</a><a href="#hedef">Hedefim</a></nav>
+  </section>
+
+  <section data-id="pitchlab" data-menu="PitchLab">
+    <h2 lang="en">PitchLab</h2>
+    <p>Dünya futbolunu tek yerde toplayan bir oyun ve bilgi sitesi. Amacı, futbolu sevenlerin gerçek oyuncu verileriyle bilgisini yarıştırması ve aradığı futbolcuyu, kulübü, ülkeyi kolayca bulması.</p>
+    <div class="modul" role="group" aria-label="Sitedeki oyunlar"><button type="button">Futboldle</button><button type="button">Gol Avı</button><button type="button">Düello</button><button type="button">Stadyum</button><button type="button">Keşfet</button></div>
+    <p id="modul-not" aria-live="polite">Gizli futbolcuyu ülke, kulüp, lig, mevki, yaş ve değer ipuçlarıyla 8 hakta bul.</p>
+    <div class="dugmeler"><a class="ana" href="https://durlanikboran18-cpu.github.io/pitchlab/" target="_blank" rel="noopener">Siteyi aç</a><a href="https://github.com/durlanikboran18-cpu/pitchlab" target="_blank" rel="noopener">GitHub'da gör</a></div>
+    <dl>
+      <div><dt>Futbolcu</dt><dd data-say="32311">32.311</dd></div>
+      <div><dt>Kulüp</dt><dd data-say="22437">22.437</dd></div>
+      <div><dt>Durum</dt><dd>Geliştiriliyor</dd></div>
+    </dl>
+  </section>
+
+  <section data-id="analiz" data-menu="Analiz">
+    <h2>C ile analiz</h2>
+    <p>Matematiğin analiz kısmı için, teoremleri kullanan ve yüksek hesaplama bilgisi isteyen kodlar yazıyorum.</p>
+    <figure><pre id="kod"><code>double f(double x, int n) {
+  double s = 0;
+  for (int k = 0; k &lt; n; k++)
+    s += sin((2*k+1)*x) / (2*k+1);
+  return s;
+}</code></pre><figcaption>Tahtadaki serinin C ile yazılışı</figcaption></figure>
+  </section>
+
+  <section data-id="oyun" data-menu="Oyun">
+    <h2>Diziden oyuna</h2>
+    <p>4 sezonluk, 60 bölümlük bir sitcom yazmıştım. Şimdi onu hikâyeli bir oyuna dönüştürüyorum.</p>
+    <dl><div><dt>Sezon</dt><dd data-say="4">4</dd></div><div><dt>Bölüm</dt><dd data-say="60">60</dd></div></dl>
+    <div id="bolum60" aria-hidden="true"></div>
+  </section>
+
+  <section data-id="yetenekler" data-menu="Yetenekler">
+    <h2>Yetenekler</h2>
+    <div class="raf">
+      <h3>Programlama</h3><div><button type="button" data-kitap="C">C</button><button type="button" data-kitap="Python">Python</button><button type="button" data-kitap="Java">Java</button></div>
+      <h3>Web</h3><div><button type="button" data-kitap="HTML">HTML</button><button type="button" data-kitap="CSS">CSS</button><button type="button" data-kitap="JavaScript">JavaScript</button></div>
+      <h3>Yabancı dil</h3><div><button type="button" data-kitap="İngilizce">İngilizce</button><button type="button" data-kitap="İspanyolca">İspanyolca</button><button type="button" data-kitap="Flemenkçe">Flemenkçe</button></div>
+    </div>
+    <p id="kitap-not" aria-live="polite">Bir yeteneğe dokun, kitabı raftan uçup açılsın.</p>
+  </section>
+
+  <section data-id="iletisim" data-menu="İletişim">
+    <h2>İletişim</h2>
+    <p>Bir fikrin, projen ya da iş teklifin varsa yaz.</p>
+    <p class="posta">260408402@ostimteknik.edu.tr</p>
+    <div class="dugmeler">
+      <button id="kopyala" type="button">E-postayı kopyala</button>
+      <a href="https://www.linkedin.com/in/nahit-boran-durlan%C4%B1k-46b4552a1/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/BoranDur" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<div id="noktalar"></div>
+<div id="imlec" aria-hidden="true"></div>
+<nav id="alt" aria-label="Odadaki eşyalar"></nav>
+<a id="gec" href="#oda">Odaya geç</a>
+<div id="yol" aria-hidden="true"></div>
+<div id="bosluk" aria-hidden="true"></div>
+
+<div id="son">
+  <div class="konus"><h2>Konuşalım</h2></div>
+  <div class="kartlar">
+    <h3>Bana buradan ulaş</h3>
+    <div class="ip">
+      <button type="button" id="kart-posta"><i>@</i><b>E-posta</b><span>Kopyalamak için dokun</span></button>
+      <a href="https://www.linkedin.com/in/nahit-boran-durlan%C4%B1k-46b4552a1/" target="_blank" rel="noopener" class="li"><i>in</i><b>LinkedIn</b><span>Nahit Boran Durlanık</span></a>
+      <a href="https://github.com/BoranDur" target="_blank" rel="noopener"><i>&lt;/&gt;</i><b>GitHub</b><span>BoranDur</span></a>
+    </div>
+  </div>
+  <div class="kutular">
+    <button type="button" id="cevir" aria-pressed="false" aria-label="Kartı çevir">
+      <span class="on"><img alt="Boran'ın portresi" id="kart-foto"><em>B</em><em>B</em></span>
+      <span class="arka"><b>&Sigma;</b></span>
+    </button>
+    <a class="k k1" href="#analiz"><canvas aria-hidden="true"></canvas><b>Biraz matematik, biraz kod</b></a>
+    <a class="k k2" href="#pitchlab"><canvas aria-hidden="true"></canvas><b data-say="32311">32.311</b><span>futbolcu PitchLab'de</span></a>
+    <a class="k k3" href="#oyun"><canvas aria-hidden="true"></canvas><b data-say="60">60</b><span>bölümlük sitcom, şimdi oyun oluyor</span></a>
+    <a class="k k4" href="#yetenekler"><em aria-hidden="true"><i>C</i><i>Python</i><i>Java</i><i>HTML</i><i>CSS</i><i>JavaScript</i><i>C</i></em><b data-say="6">6</b><span>programlama ve web dili</span></a>
+    <a class="k k5" href="#yetenekler"><em aria-hidden="true"><i lang="en">Hello!</i><i lang="es">¡Hola!</i><i lang="nl">Hallo!</i></em><b data-say="3">3</b><span>yabancı dil</span></a>
+  </div>
+  <footer><span>Nahit Boran Durlanık</span><a href="#isim">Başa dön</a></footer>
+</div>
+
+<div id="yukle" role="status" aria-label="Yükleniyor">
+  <svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="46"/><circle id="halka" r="46" pathLength="1"/><g id="kuyruklu"><circle cx="46" r="2.4"/></g></svg>
+  <b id="sayac">000</b>
+</div>
+<script>
+// 3D açılamazsa sayfa düz metin olarak görünsün
+setTimeout(() => { if (!document.body.classList.contains('cok')) document.body.className = 'duz'; }, 45000);
+</script>
+<script type="module" src="site.js" onerror="document.body.className='duz'"></script>
+</body>
+</html>
